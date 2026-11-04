@@ -1,5 +1,5 @@
 # Doto Todo App
-**Current version:** 1.3.0
+**Current version:** 1.5.0
 
 A to-do list and important-dates tracker built with React and Firebase. Built as a personal project to learn React fundamentals beyond tutorials — state management, custom hooks, component structure, and working with a real backend (Firebase Auth + Firestore).
 
