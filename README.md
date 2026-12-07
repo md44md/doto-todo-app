@@ -1,5 +1,5 @@
 # Doto Todo App
-**Current version:** 1.5.0
+**Current version:** 1.6.0
 
 A to-do list and important-dates tracker built with React and Firebase. Built as a personal project to learn React fundamentals beyond tutorials — state management, custom hooks, component structure, and working with a real backend (Firebase Auth + Firestore).
 
@@ -13,6 +13,7 @@ A to-do list and important-dates tracker built with React and Firebase. Built as
 - **Unified "Add" modal** — a single floating action button opens a choice between adding a task or a date
 - **Inline editing** — tasks and dates can be edited directly in place, without navigating away
 - **Browser notifications** — get notified when a task or date is due, using the Notifications API
+- **Dark theme dashboard** — summary bar (upcoming dates, overdue tasks, task progress, today's focus), filter tabs for dates and tasks, and a sort menu for tasks
 - **Responsive layout** — two-column layout on desktop, stacks vertically on mobile
 - **Per-user data** — all todos and dates are scoped to the signed-in user via Firestore
 - **Date/time clear buttons** — small (×) buttons next to date and time fields to clear a value, working around the lack of a native clear affordance on mobile date/time pickers
@@ -22,6 +23,7 @@ A to-do list and important-dates tracker built with React and Firebase. Built as
 - **React** (with Vite)
 - **Firebase** — Authentication (email/password + Google) and Firestore (database)
 - **Browser Notifications API**
+- **lucide-react** for icons
 - Plain CSS (no framework), organized with CSS variables and a shared `global.css`
 - **GitHub Pages** (`gh-pages` package) for deployment
 
@@ -42,10 +44,11 @@ Browser notifications work out of the box on Android and desktop browsers. **On 
 ```
 src/
 ├── components/
+│   ├── layout/       # StatsBar, SegmentedControl
 │   ├── todos/        # TodoItem, TodoForm, TodoList
 │   └── dates/        # DateItem, DateForm, DateList
 ├── hooks/             # useTodos, useDates, useNotifications
-├── lib/               # firebase.js, AuthContext, notifications.js
+├── lib/               # firebase.js, AuthContext, notifications.js, itemStatus.js (date helpers)
 ├── pages/             # AuthPage, HomePage
 ├── validators/        # validator.js — input validation for forms
 └── styles/            # global.css
@@ -100,4 +103,4 @@ src/
 
 - Explored Firebase Cloud Messaging and Periodic Background Sync for true background notifications — concluded this isn't achievable for free: FCM's actual push delivery requires a server-side trigger (Cloud Functions, which need the paid Blaze plan), and iOS Safari doesn't support Background Sync or silent push at all regardless of plan. Revisit if upgrading to Blaze.
 - In-app notification banner
-- Further visual polish and possibly a dark mode
+- Search bar
