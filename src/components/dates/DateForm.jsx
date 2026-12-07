@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { X } from 'lucide-react'
 
 export default function DateForm({ onAdd, errors, onSuccess, onCancel }) {
     const [title, setTitle] = useState('')
@@ -26,6 +27,7 @@ export default function DateForm({ onAdd, errors, onSuccess, onCancel }) {
                     className="form-input"
                     type="text"
                     placeholder="Date title"
+                    aria-label="Date title"
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
                 />
@@ -35,6 +37,7 @@ export default function DateForm({ onAdd, errors, onSuccess, onCancel }) {
                 <textarea
                     className="form-textarea"
                     placeholder="Note (optional)"
+                    aria-label="Note"
                     value={note}
                     onChange={(e) => setNote(e.target.value)}
                 />
@@ -44,6 +47,7 @@ export default function DateForm({ onAdd, errors, onSuccess, onCancel }) {
                 <input
                     className="form-input"
                     type="date"
+                    aria-label="Date"
                     value={date}
                     onChange={(e) => setDate(e.target.value)}
                 />
@@ -53,13 +57,14 @@ export default function DateForm({ onAdd, errors, onSuccess, onCancel }) {
                         className="btn-clear"
                         onClick={() => setDate('')}
                         aria-label='Clear date'>
-                        x
+                        <X size={16} />
                     </button>
                 )}
                 
                 <input
                     className="form-input"
                     type="time"
+                    aria-label="Time"
                     value={time}
                     onChange={(e) => setTime(e.target.value)}
                 />
@@ -69,7 +74,7 @@ export default function DateForm({ onAdd, errors, onSuccess, onCancel }) {
                         className="btn-clear"
                         onClick={() => setTime('')}
                         aria-label='Clear time'>
-                        x
+                        <X size={16} />
                     </button>
                 )}
             </div>
@@ -84,7 +89,7 @@ export default function DateForm({ onAdd, errors, onSuccess, onCancel }) {
             {errors.title && <p className="form-error">{errors.title}</p>}
             {errors.date && <p className="form-error">{errors.date}</p>}
             <div className="form-actions">
-                <button className="btn-primary" onClick={handleSubmit}>Add Date</button>
+                <button className="btn-primary" onClick={handleSubmit}>Add date</button>
                 <button className="btn-secondary" onClick={onCancel}>Cancel</button>
             </div>
         </div>

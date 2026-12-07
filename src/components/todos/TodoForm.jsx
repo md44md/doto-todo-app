@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { X } from 'lucide-react'
 
 export default function TodoForm({ onAdd, errors, onSuccess, onCancel }) {
     const [title, setTitle] = useState('')
@@ -25,6 +26,7 @@ export default function TodoForm({ onAdd, errors, onSuccess, onCancel }) {
                     className="form-input"
                     type="text"
                     placeholder="Task title"
+                    aria-label="Task title"
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
                 />
@@ -34,6 +36,7 @@ export default function TodoForm({ onAdd, errors, onSuccess, onCancel }) {
                 <textarea
                     className="form-textarea"
                     placeholder="Note (optional)"
+                    aria-label="Note"
                     value={note}
                     onChange={(e) => setNote(e.target.value)}
                 />
@@ -52,6 +55,7 @@ export default function TodoForm({ onAdd, errors, onSuccess, onCancel }) {
                 <input
                     className="form-input"
                     type="date"
+                    aria-label="Due date"
                     value={dueDate}
                     onChange={(e) => setDueDate(e.target.value)}
                 />
@@ -61,13 +65,14 @@ export default function TodoForm({ onAdd, errors, onSuccess, onCancel }) {
                         className="btn-clear"
                         onClick={() => setDueDate('')}
                         aria-label='Clear due date'>
-                        x
+                        <X size={16} />
                     </button>
                 )}
                 
                 <input
                     className="form-input"
                     type="time"
+                    aria-label="Due time"
                     value={dueTime}
                     onChange={(e) => setDueTime(e.target.value)}
                 />
@@ -77,14 +82,14 @@ export default function TodoForm({ onAdd, errors, onSuccess, onCancel }) {
                         className="btn-clear"
                         onClick={() => setDueTime('')}
                         aria-label='Clear due time'>
-                        x
+                        <X size={16} />
                     </button>
                 )}
             </div>
 
             {errors.title && <p className="form-error">{errors.title}</p>}
             <div className="form-actions">
-                <button className="btn-primary" onClick={handleSubmit}>Add Task</button>
+                <button className="btn-primary" onClick={handleSubmit}>Add task</button>
                 <button className="btn-secondary" onClick={onCancel}>Cancel</button>
             </div>
         </div>
