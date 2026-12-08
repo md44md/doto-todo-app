@@ -6,6 +6,7 @@ import {
   GoogleAuthProvider,
   signInWithPopup,
 } from 'firebase/auth'
+import logo from '../styles/doto.png'
 
 export default function AuthPage() {
   const [mode, setMode] = useState('signin')   // toggles between 'signin' or 'signup'
@@ -43,7 +44,8 @@ export default function AuthPage() {
   return (
   <div className="auth-page">
     <div className="auth-card">
-      <h1 className="app-header">Doto Todo app</h1>
+      <img className="auth-logo" src={logo} alt="" />
+      <h1 className="auth-title">Doto Todo App</h1>
 
       <button className="btn-google" onClick={handleGoogle}>
         Continue with Google
